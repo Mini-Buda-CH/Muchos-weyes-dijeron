@@ -3,13 +3,6 @@
 Juego de repaso para el salón al estilo de los concursos de encuestas: los equipos adivinan las respuestas
 más populares. Funciona en el navegador, sin instalar nada.
 
-## Publicarlo con GitHub Pages
-1. Crea un repositorio **público** en GitHub.
-2. Sube **el contenido** de esta carpeta a la raíz del repositorio (que `index.html` quede en la raíz, no dentro de otra carpeta).
-3. En el repositorio: **Settings → Pages → Build and deployment → Deploy from a branch**, elige la rama `main`
-   y la carpeta `/ (root)`, y guarda.
-4. En unos minutos tu página queda en `https://TU-USUARIO.github.io/NOMBRE-DEL-REPO/`.
-
 ## Cómo se usa
 1. Abre la página (es el panel del profesor) y pulsa **Descargar plantilla**.
 2. Llena la hoja: una pregunta por renglón con `Pregunta | Opción 1 … Opción 6`, de la respuesta más popular a la menos

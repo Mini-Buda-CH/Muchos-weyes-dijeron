@@ -32,7 +32,7 @@ function pintar() {
   const s = leer(), v = $('#vista');
   sonar(s);
   $('#ronda').textContent = s && !s.fin ? (s.q && s.q.ms ? 'DESEMPATE' : `RONDA ${s.r + 1}`) : '';
-  if (!s) { v.dataset.id = ''; v.innerHTML = '<p class="centro grande">Esperando al profesor…</p>'; return; }
+  if (!s) { v.dataset.id = ''; v.innerHTML = '<p class="centro grande">Esperando al anfitrión…</p>'; return; }
   const nom = l => esc(s.equipos[l === 'a' ? 0 : 1]);
 
   const T = s.torneo;

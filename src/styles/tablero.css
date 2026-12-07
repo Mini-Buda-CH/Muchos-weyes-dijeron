@@ -1,0 +1,379 @@
+/* Tablero del proyector */
+
+.tablero {
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  font-size: clamp(16px, 2vw, 40px);
+}
+
+.tablero > header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  padding: 0.6em 1em 0.2em;
+  position: relative;
+}
+
+.tablero > header img {
+  height: 2em;
+  width: auto;
+}
+
+.tablero h1 {
+  margin: 0;
+  font-size: 1.9em;
+}
+
+.tablero #ronda {
+  position: absolute;
+  right: 1.2em;
+  font: 800 0.9em var(--titulo);
+  text-transform: uppercase;
+  color: var(--niebla);
+}
+
+.tablero main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0.4em 1.6em 1em;
+  gap: 0.55em;
+}
+
+.tablero .tabla {
+  font-size: 0.75em;
+}
+
+/* Textos grandes */
+.centro {
+  text-align: center;
+}
+
+.grande {
+  font-family: var(--titulo);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  font-size: 2.6em;
+  line-height: 1;
+  text-wrap: balance;
+  color: var(--blanco);
+}
+
+.vs {
+  color: var(--naranja);
+  margin: 0.25em 0;
+}
+
+.subtitulo {
+  font: 800 1em var(--titulo);
+  text-transform: uppercase;
+  color: var(--niebla);
+  margin-bottom: 0.6em;
+}
+
+/* Marcador */
+.marcador {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1em;
+}
+
+.equipo {
+  background: var(--chrome);
+  border: 3px solid transparent;
+  border-radius: var(--radio-tarjeta);
+  padding: 0.3em 0.7em;
+  text-align: center;
+  transition: border-color 0.25s;
+}
+
+.equipo.turno {
+  border-color: var(--blurple);
+}
+
+.equipo .nombre {
+  display: block;
+  font: 900 1em/1.1 var(--titulo);
+  text-transform: uppercase;
+  color: var(--blanco);
+}
+
+.equipo .num {
+  font-size: 1.5em;
+}
+
+.bolsa {
+  text-align: center;
+}
+
+.bolsa .num {
+  font-size: 2.1em;
+  display: block;
+}
+
+.bolsa small {
+  font: 800 0.7em var(--titulo);
+  text-transform: uppercase;
+  color: var(--niebla);
+}
+
+/* Pregunta */
+.pregunta {
+  text-align: center;
+  font: 700 1.35em/1.2 var(--texto);
+  color: var(--blanco);
+  min-height: 2.4em;
+  display: grid;
+  place-items: center;
+  text-wrap: balance;
+}
+
+.banner {
+  text-align: center;
+  font: 900 1.1em var(--titulo);
+  text-transform: uppercase;
+  color: var(--chrome);
+  background: var(--naranja);
+  border-radius: var(--radio-boton);
+  padding: 0.2em;
+}
+
+/* Fichas de respuestas */
+.respuestas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  grid-template-columns: 1fr 1fr;
+  grid-auto-flow: column;
+  gap: 0.4em 0.6em;
+}
+
+.respuestas li {
+  perspective: 900px;
+  height: 2.2em;
+}
+
+.ficha {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.respuestas li.revelada .ficha {
+  transform: rotateX(180deg);
+}
+
+.cara {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  border-radius: var(--radio-boton);
+  padding: 0 0.6em;
+}
+
+.cara.frente {
+  justify-content: center;
+  background: var(--superficie);
+}
+
+.circulo {
+  font: 900 0.9em var(--titulo);
+  color: var(--blanco);
+  background: var(--blurple);
+  border-radius: var(--radio-pastilla);
+  min-width: 2.4em;
+  text-align: center;
+  padding: 0.05em 0.4em;
+}
+
+.cara.atras {
+  transform: rotateX(180deg);
+  background: var(--blanco);
+  color: var(--chrome);
+  justify-content: space-between;
+  gap: 0.5em;
+}
+
+/* Respuestas largas bajan a un segundo renglón en vez de cortarse */
+.cara.atras .txt {
+  font: 900 0.95em/1.05 var(--titulo);
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+.cara.atras .num {
+  font-size: 0.8em;
+  background: var(--chrome);
+  padding: 0.2em 0.4em;
+  border-radius: 8px;
+}
+
+.respuestas li.vacia .cara.frente {
+  background: var(--ficha-vacia);
+}
+
+/* Errores */
+.strikes {
+  text-align: center;
+  color: var(--rojo);
+  font: 900 1.6em/1 var(--titulo);
+  min-height: 1em;
+  letter-spacing: 0.2em;
+}
+
+.equis {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  color: var(--rojo);
+  font: 900 26vw/1 var(--titulo);
+  opacity: 0;
+}
+
+.equis.ver {
+  animation: equis 1.2s ease-out;
+}
+
+@keyframes equis {
+  0% {
+    opacity: 0;
+    transform: scale(1.3);
+  }
+
+  15% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  75% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Podio y ganador */
+.podio {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2em;
+  margin-top: 0.6em;
+}
+
+.podio div {
+  text-align: center;
+}
+
+.podio img {
+  width: 5em;
+  display: block;
+  margin: 0 auto 0.3em;
+}
+
+.podio .lugar-1 {
+  order: 2;
+}
+
+.podio .lugar-2 {
+  order: 1;
+}
+
+.podio .lugar-3 {
+  order: 3;
+}
+
+.podio .lugar-1 img {
+  width: 7.5em;
+}
+
+.podio .nombre {
+  font: 900 1.2em var(--titulo);
+  text-transform: uppercase;
+  color: var(--blanco);
+}
+
+.podio .lugar-1 .nombre {
+  font-size: 1.7em;
+  color: var(--naranja);
+}
+
+.final img {
+  width: 8em;
+  display: block;
+  margin: 0 auto 0.4em;
+}
+
+.final .grande {
+  color: var(--naranja);
+}
+
+.final .subtitulo {
+  margin-top: 0.8em;
+  font-size: 1.2em;
+}
+
+/* Aviso para activar sonido */
+.velo {
+  position: fixed;
+  inset: 0;
+  background: var(--velo);
+  display: grid;
+  place-items: center;
+  z-index: 5;
+  text-align: center;
+  padding: 1em;
+  cursor: pointer;
+}
+
+.velo span {
+  font: 500 0.8em var(--texto);
+  color: var(--blanco);
+  background: var(--blurple);
+  border-radius: var(--radio-tarjeta);
+  padding: 0.9em 1.4em;
+}
+
+/* Movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  .ficha,
+  .equipo {
+    transition: none;
+  }
+
+  /* La equis aparece y se va sin moverse */
+  .equis.ver {
+    animation: equis-quieta 1.2s steps(1, end);
+  }
+}
+
+@keyframes equis-quieta {
+  0% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}

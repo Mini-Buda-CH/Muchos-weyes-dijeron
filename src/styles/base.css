@@ -1,0 +1,201 @@
+/* Estilos comunes del panel y el tablero */
+
+/* Fuentes */
+@font-face {
+  font-family: 'Nunito';
+  font-weight: 800;
+  src: url(../../assets/fonts/nunito-latin-800-normal.woff2) format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nunito';
+  font-weight: 900;
+  src: url(../../assets/fonts/nunito-latin-900-normal.woff2) format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-weight: 400;
+  src: url(../../assets/fonts/inter-latin-400-normal.woff2) format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-weight: 500;
+  src: url(../../assets/fonts/inter-latin-500-normal.woff2) format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-weight: 700;
+  src: url(../../assets/fonts/inter-latin-700-normal.woff2) format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'DSEG7';
+  src: url(../../assets/fonts/DSEG7Classic-Bold.woff2) format('woff2');
+  font-display: block;
+}
+
+/* Página */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--niebla);
+  font: 400 16px/1.5 var(--texto);
+  letter-spacing: 0.013em;
+  background:
+    radial-gradient(120% 80% at 50% 0%, var(--cosmos-luz) 0%, var(--cosmos) 60%) fixed,
+    var(--cosmos);
+}
+
+h1,
+h2 {
+  font-family: var(--titulo);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  text-wrap: balance;
+  color: var(--blanco);
+}
+
+/* Números del marcador */
+.num {
+  font-family: var(--digital);
+  color: var(--naranja);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blurple-claro);
+  outline-offset: 2px;
+}
+
+/* Botones */
+button {
+  font: 500 16px/1.2 var(--texto);
+  letter-spacing: 0.016em;
+  color: var(--blanco);
+  background: transparent;
+  border: 1px solid var(--blanco);
+  border-radius: var(--radio-boton);
+  padding: 12px 18px;
+  min-height: 44px;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+
+button:hover:not(:disabled) {
+  background: var(--brillo-hover);
+}
+
+/* Deshabilitado: cambia relleno, texto, borde y cursor, no solo la opacidad */
+button:disabled {
+  background: transparent;
+  border-color: var(--gris);
+  color: var(--greyple);
+  cursor: not-allowed;
+}
+
+button.primario {
+  background: var(--blurple);
+  border-color: var(--blurple);
+  padding: 14px 24px;
+}
+
+button.primario:hover:not(:disabled) {
+  background: var(--blurple-oscuro);
+  border-color: var(--blurple-oscuro);
+}
+
+button.secundario {
+  background: var(--blanco);
+  color: var(--chrome);
+  border-color: var(--chrome);
+}
+
+button.secundario:hover:not(:disabled) {
+  background: var(--blanco-suave);
+}
+
+button.peligro {
+  border-color: var(--rojo);
+  color: var(--rojo-claro);
+}
+
+button.peligro:hover:not(:disabled) {
+  background: var(--rojo);
+  color: var(--blanco);
+}
+
+/* Equipo elegido; sigue marcado aunque ya no se pueda cambiar */
+button.activo,
+button.activo:disabled {
+  background: var(--blurple);
+  border-color: var(--blurple);
+  color: var(--blanco);
+  cursor: default;
+}
+
+/* Tabla de posiciones */
+.tablas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5em;
+  margin-top: 1em;
+}
+
+.tabla {
+  border-collapse: collapse;
+  color: var(--blanco);
+  background: var(--chrome);
+  border-radius: var(--radio-tarjeta);
+  overflow: hidden;
+}
+
+.tabla caption {
+  font: 800 1em var(--titulo);
+  text-transform: uppercase;
+  color: var(--niebla);
+  padding-bottom: 0.3em;
+}
+
+.tabla th,
+.tabla td {
+  padding: 0.25em 0.7em;
+  text-align: center;
+}
+
+.tabla th {
+  font-weight: 500;
+  color: var(--niebla);
+  background: var(--superficie);
+}
+
+.tabla td:nth-child(2) {
+  text-align: left;
+  font-weight: 700;
+}
+
+/* Movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  button {
+    transition: none;
+  }
+}

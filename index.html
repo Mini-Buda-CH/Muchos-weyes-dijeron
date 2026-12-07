@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel · Muchas Personas Dijieron</title>
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="src/styles/tokens.css">
+  <link rel="stylesheet" href="src/styles/base.css">
+  <link rel="stylesheet" href="src/styles/panel.css">
+</head>
+<body class="panel">
+  <header>
+    <img src="assets/img/logo.png" alt="Logo">
+    <h1>Muchas Personas Dijieron</h1>
+  </header>
+
+  <!-- Configuración -->
+  <section id="config">
+    <div class="caja">
+      <h2>1. Preguntas</h2>
+      <div class="fila">
+        <button id="subir" class="primario">Subir hoja de preguntas (.xlsx)</button>
+        <input id="archivo" type="file" accept=".xlsx,.xls" hidden>
+        <button id="plantilla" class="secundario">Descargar plantilla</button>
+      </div>
+      <p id="banco-info"></p>
+      <ul id="banco-errores" class="errores"></ul>
+    </div>
+
+    <div class="caja">
+      <h2>2. Equipos</h2>
+      <label for="equipos">Uno por renglón. Con 2 equipos es una sesión; con 3 o más se arma un torneo.</label>
+      <textarea id="equipos" rows="4">Equipo 1
+Equipo 2</textarea>
+    </div>
+
+    <div class="caja">
+      <h2 id="titulo-rondas">3. Rondas</h2>
+      <p class="fila">
+        <label>
+          Número de rondas:
+          <input type="number" id="num-rondas-liga" min="1" max="10" value="3">
+        </label>
+      </p>
+      <div id="rondas-liga"></div>
+    </div>
+
+    <div class="caja" id="caja-final" hidden>
+      <h2>4. Rondas de semifinal y final</h2>
+      <p class="fila">
+        <label>
+          Número de rondas:
+          <input type="number" id="num-rondas-final" min="1" max="10" value="3">
+        </label>
+      </p>
+      <div id="rondas-final"></div>
+    </div>
+
+    <div class="caja">
+      <p id="necesarias"></p>
+      <button id="iniciar" class="primario">Empezar</button>
+      <span id="config-error" class="aviso" role="alert"></span>
+    </div>
+  </section>
+
+  <!-- Juego -->
+  <section id="juego" hidden>
+    <div class="fila">
+      <button id="abrir">Abrir tablero (proyector)</button>
+      <button id="deshacer">Deshacer (Z)</button>
+      <button id="terminar" class="peligro">Terminar sesión</button>
+    </div>
+
+    <div class="caja">
+      <h2 id="titulo-partido"></h2>
+      <div class="marcador-panel" id="marcador"></div>
+      <p class="estado" id="estado" aria-live="polite"></p>
+      <p class="aviso" id="aviso"></p>
+      <div class="fila" id="turno"></div>
+      <p id="pregunta"></p>
+      <div class="lista-resp" id="respuestas"></div>
+      <div class="fila">
+        <button id="error" class="peligro">✕ Error (X)</button>
+        <button id="resto">Revelar restantes</button>
+        <button id="siguiente" class="primario">Siguiente (N)</button>
+      </div>
+      <p class="atajos">Teclas: A / B quién contestó primero · 1–6 revelar · X error · N siguiente · Z deshacer</p>
+    </div>
+
+    <div class="caja" id="caja-rol" hidden>
+      <h2>Rol del torneo</h2>
+      <div id="rol" class="rol"></div>
+    </div>
+  </section>
+
+  <script src="assets/vendor/xlsx.full.min.js"></script>
+  <script type="module" src="src/panel/panel.js"></script>
+</body>
+</html>

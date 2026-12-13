@@ -1,0 +1,36 @@
+/* Variables de diseño: fondo índigo, acento blurple y números en naranja */
+
+:root {
+  /* Colores */
+  --cosmos: #0e0f2d;
+  --cosmos-luz: #1d2170;
+  --chrome: #23272a;
+  --superficie: #2c2f33;
+  --blurple: #5865f2;
+  --blurple-oscuro: #3442d9;
+  --blurple-claro: #8891f2;
+  --verde: #57f287;
+  --naranja: #fda220;
+  --rojo: #de2761;
+  --rojo-claro: #ff8fb0;
+  --blanco: #ffffff;
+  --blanco-suave: #e6e7f5;
+  --niebla: #babcd9;
+  --greyple: #99aab5;
+  --gris: #50555f;
+
+  /* Fondos translúcidos */
+  --brillo-hover: rgba(255, 255, 255, 0.08);
+  --velo: rgba(14, 15, 45, 0.92);
+  --ficha-vacia: rgba(44, 47, 51, 0.35);
+
+  /* Fuentes */
+  --titulo: 'Nunito', ui-sans-serif, system-ui, sans-serif;
+  --texto: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --digital: 'DSEG7', monospace;
+
+  /* Formas */
+  --radio-boton: 12px;
+  --radio-tarjeta: 16px;
+  --radio-pastilla: 104px;
+}

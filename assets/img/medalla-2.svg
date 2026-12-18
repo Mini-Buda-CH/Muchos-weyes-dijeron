@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 160" role="img" aria-label="Medalla de segundo lugar">
-  <!-- Listón -->
-  <path d="M30 0H54L72 64H48Z" fill="#5865f2"/>
-  <path d="M66 0H90L72 64H48Z" fill="#8891f2"/>
-  <!-- Medalla -->
-  <circle cx="60" cy="104" r="46" fill="#8a90a8"/>
-  <circle cx="60" cy="104" r="38" fill="#d5d9ea"/>
-  <text x="60" y="122" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="50" fill="#3a3f55">2</text>
-</svg>
